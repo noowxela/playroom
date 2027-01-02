@@ -8,7 +8,8 @@
     "export-models": "tsx scripts/export-models.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.6",
