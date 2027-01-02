@@ -14,6 +14,7 @@ export function createCrtScreen() {
   texture.minFilter = THREE.NearestFilter;
   texture.colorSpace = THREE.SRGBColorSpace;
 
+  let off = false;
   const draw = (
     time: number,
     phase: CrtPhase,
@@ -21,11 +22,15 @@ export function createCrtScreen() {
     title = "PLAYROOM",
   ) => {
     if (phase === "off") {
+      // The powered-off screen is a constant black image.
+      if (off) return;
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, 320, 240);
       texture.needsUpdate = true;
+      off = true;
       return;
     }
+    off = false;
 
     if (phase === "bars") {
       drawBars(ctx, time, load);
